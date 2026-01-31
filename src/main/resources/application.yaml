@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: persistence_strategy
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mybank
+    username: postgres
+    password: ${DB_PASSWORD}
+  jpa:
+    database: POSTGRESQL
+    hibernate:
+      ddl-auto: update
+    show-sql: true
