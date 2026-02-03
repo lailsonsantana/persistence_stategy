@@ -1,7 +1,9 @@
 package com.example.persistence_strategy.service;
 
 import com.example.persistence_strategy.dto.request.CustomerRequest;
+import com.example.persistence_strategy.dto.response.CustomerResponse;
 import com.example.persistence_strategy.entity.Customer;
+import com.example.persistence_strategy.mapper.AddressMapper;
 import com.example.persistence_strategy.mapper.CustomerMapper;
 import com.example.persistence_strategy.repository.CustomerRepository;
 import lombok.AllArgsConstructor;
@@ -15,14 +17,17 @@ public class CustomerService {
 
     private final CustomerRepository customerRepository;
     private final CustomerMapper customerMapper;
+    private final AddressMapper addressMapper;
 
-    public Customer saveCustomer(CustomerRequest customerRequest){
+    public CustomerResponse saveCustomer(CustomerRequest customerRequest){
+
         Customer customer = customerMapper.toCustomer(customerRequest);
-        System.out.println(customer);
-        return customerRepository.save(customer);
+        customer.getAddress().setCustomer(customer);
+
+        return customerMapper.toCustomerResponse(customerRepository.save(customer));
     }
 
-    public List<Customer> getAllCustomers(){
-        return customerRepository.findAll();
+    public List<CustomerResponse> getAllCustomers(){
+        return customerMapper.toCustomersResponse(customerRepository.findAll());
     }
 }
